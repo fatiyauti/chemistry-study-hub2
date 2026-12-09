@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHEMISTRY STUDY HUB — Kimia Dasar I</title>
+<style>
+  :root {
+    --dark: #123D36;
+    --emerald: #20A486;
+    --mint: #E8F3EF;
+    --bg: #F5F7F6;
+    --text: #1B2B27;
+    --muted: #5E706B;
+    --white: #FFFFFF;
+    --border: #DFE8E4;
+    --danger: #C0392B;
+    --warning: #E67E22;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+  }
+
+  /* ================= SIDEBAR ================= */
+  .sidebar {
+    position: fixed; top: 0; left: 0; width: 260px; height: 100vh;
+    background: var(--dark); color: #fff; padding: 24px 0;
+    display: flex; flex-direction: column; z-index: 1000;
+    transition: transform .3s ease;
+  }
+  .logo { padding: 0 24px 22px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 16px; }
+  .logo h1 { font-size: 1.02rem; font-weight: 700; letter-spacing: .4px; line-height: 1.3; }
+  .logo h1 span { color: var(--emerald); }
+  .logo p { font-size: .7rem; color: #9FBCB4; margin-top: 6px; letter-spacing: .5px; }
+  .nav-item {
+    padding: 12px 24px; cursor: pointer; display: flex; align-items: center; gap: 12px;
+    font-size: .9rem; color: #C5D8D3; transition: all .2s;
+    border-left: 3px solid transparent;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.05); color: #fff; }
+  .nav-item.active { background: rgba(32,164,134,0.15); color: #fff; border-left-color: var(--emerald); }
+  .nav-icon { font-size: 1.05rem; width: 22px; text-align: center; }
+  .sidebar-footer { margin-top: auto; padding: 16px 24px; font-size: .7rem; color: #7C9B93; border-top: 1px solid rgba(255,255,255,0.08); }
+
+  /* ================= MAIN ================= */
+  .main { margin-left: 260px; padding: 32px 40px 60px; min-height: 100vh; }
+  .hamburger {
+    display: none; position: fixed; top: 16px; left: 16px; z-index: 1100;
+    width: 44px; height: 44px; border-radius: 10px; background: var(--dark); color: #fff;
+    border: none; font-size: 1.25rem; cursor: pointer;
+    align-items: center; justify-content: center;
+  }
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 999; }
+  .overlay.active { display: block; }
+
+  /* ================= PAGES ================= */
+  .page { display: none; animation: fadeIn .3s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .page-header { margin-bottom: 26px; }
+  .page-header h2 { font-size: 1.75rem; color: var(--dark); margin-bottom: 6px; }
+  .page-header p { color: var(--muted); font-size: .93rem; }
+
+  /* ================= CARDS ================= */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; }
+  .feature-card {
+    background: var(--white); border-radius: 16px; padding: 24px; cursor: pointer;
+    border: 1px solid var(--border); transition: all .25s; position: relative;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(18,61,54,0.08); border-color: var(--emerald); }
+  .feature-card .icon {
+    width: 48px; height: 48px; border-radius: 12px; background: var(--mint);
+    display: flex; align-items: center; justify-content: center; font-size: 1.45rem; margin-bottom: 14px;
+  }
+  .feature-card h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--dark); }
+  .feature-card p { font-size: .86rem; color: var(--muted); }
+
+  /* Welcome banner */
+  .welcome {
+    background: linear-gradient(135deg, var(--dark) 0%, #1a554b 100%);
+    color: #fff; padding: 30px 32px; border-radius: 18px; margin-bottom: 24px;
+    position: relative; overflow: hidden;
+  }
+  .welcome::after {
+    content: '⚗'; position: absolute; right: 24px; bottom: -14px;
+    font-size: 7rem; opacity: 0.1;
+  }
+  .welcome h2 { font-size: 1.55rem; margin-bottom: 8px; }
+  .welcome p { font-size: .92rem; color: #C5DCD6; max-width: 560px; }
+  .welcome .badges { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .welcome .badge {
+    background: rgba(32,164,134,0.22); border: 1px solid rgba(32,164,134,0.4);
+    padding: 4px 12px; border-radius: 20px; font-size: .75rem; color: #D6F0EA;
+  }
+
+  /* ================= CONTENT ================= */
+  .content-card {
+    background: var(--white); border-radius: 16px; padding: 26px 28px; margin-bottom: 20px;
+    border: 1px solid var(--border);
+  }
+  .content-card h3 { color: var(--dark); margin-bottom: 12px; font-size: 1.15rem; }
+  .content-card h4 { color: var(--dark); margin: 16px 0 8px; font-size: .98rem; }
+  .content-card p { margin-bottom: 10px; font-size: .93rem; }
+  .content-card ul, .content-card ol { margin-left: 22px; margin-bottom: 12px; }
+  .content-card li { margin-bottom: 5px; font-size: .92rem; }
+  .content-card strong { color: var(--dark); }
+
+  .formula-box {
+    background: var(--mint); border-left: 4px solid var(--emerald);
+    padding: 13px 18px; border-radius: 8px; margin: 12px 0;
+    font-family: 'Courier New', monospace; font-size: .93rem; color: var(--dark);
+    overflow-x: auto;
+  }
+  .key-point {
+    background: #FFF8E1; border-left: 4px solid var(--warning);
+    padding: 12px 16px; border-radius: 8px; margin: 12px 0; font-size: .88rem;
+  }
+  .example-box {
+    background: #F0F7F4; border-radius: 10px; padding: 16px 18px;
+    margin: 14px 0; border: 1px solid var(--border);
+  }
+  .example-box h5 { color: var(--emerald); font-size: .85rem; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+
+  /* ================= TABS ================= */
+  .tab-bar { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 10px 18px; border-radius: 10px; background: var(--white); border: 1px solid var(--border);
+    cursor: pointer; font-size: .86rem; font-weight: 600; color: var(--muted);
+    transition: all .2s; font-family: inherit;
+  }
+  .tab-btn:hover { border-color: var(--emerald); color: var(--dark); }
+  .tab-btn.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+
+  /* ================= FORMS ================= */
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .form-group { margin-bottom: 4px; }
+  .form-group label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: 6px; color: var(--dark); }
+  .form-group input, .form-group select {
+    width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px;
+    font-size: .92rem; outline: none; background: #fff; transition: border-color .2s;
+    font-family: inherit; color: var(--text);
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--emerald); }
+  .form-group small { display: block; font-size: .72rem; color: var(--muted); margin-top: 4px; }
+
+  .btn {
+    background: var(--emerald); color: #fff; border: none; padding: 11px 24px;
+    border-radius: 10px; font-size: .9rem; font-weight: 600; cursor: pointer;
+    transition: all .2s; font-family: inherit;
+  }
+  .btn:hover { background: #1a8a70; }
+  .btn-secondary { background: var(--dark); }
+  .btn-secondary:hover { background: #0d2b26; }
+  .btn-row { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* ================= RESULT BOX ================= */
+  .result-box {
+    margin-top: 18px; padding: 18px 20px; border-radius: 12px;
+    background: #F0F7F4; border: 1px solid var(--border);
+    font-size: .91rem; display: none;
+  }
+  .result-box.show { display: block; animation: fadeIn .3s; }
+  .result-box h4 {
+    color: var(--dark); margin-bottom: 8px; font-size: .8rem;
+    text-transform: uppercase; letter-spacing: .7px;
+    padding-bottom: 6px; border-bottom: 1px dashed var(--border);
+  }
+  .result-box h4:not(:first-child) { margin-top: 14px; }
+  .result-box p { margin-bottom: 5px; }
+  .result-box strong { color: var(--emerald); font-size: 1.02rem; }
+  .result-box .mono { font-family: 'Courier New', monospace; font-size: .88rem; }
+  .error { color: var(--danger); font-weight: 600; }
+
+  /* ================= QUIZ ================= */
+  .quiz-question {
+    background: var(--white); border-radius: 14px; padding: 22px; margin-bottom: 16px;
+    border: 1px solid var(--border);
+  }
+  .quiz-q-text { font-weight: 600; margin-bottom: 14px; color: var(--dark); font-size: .95rem; }
+  .quiz-topic-tag {
+    display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .5px; padding: 2px 8px; border-radius: 6px; margin-bottom: 8px;
+    background: var(--mint); color: var(--emerald);
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-option {
+    padding: 11px 16px; border: 1px solid var(--border); border-radius: 10px;
+    cursor: pointer; font-size: .9rem; transition: all .15s; background: #fff;
+  }
+  .quiz-option:hover { border-color: var(--emerald); background: var(--mint); }
+  .quiz-option.disabled { pointer-events: none; }
+  .quiz-option.correct { background: #D4F0E5; border-color: #1a8a70; font-weight: 600; }
+  .quiz-option.wrong { background: #FBE5E1; border-color: var(--danger); }
+  .quiz-feedback {
+    margin-top: 12px; padding: 12px 16px; border-radius: 10px;
+    font-size: .86rem; display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct { background: #D4F0E5; border-left: 3px solid #1a8a70; }
+  .quiz-feedback.wrong { background: #FBE5E1; border-left: 3px solid var(--danger); }
+
+  .score-box {
+    background: var(--dark); color: #fff; padding: 28px; border-radius: 16px;
+    text-align: center; margin-top: 22px; display: none;
+  }
+  .score-box.show { display: block; animation: fadeIn .4s; }
+  .score-box .big { font-size: 2.8rem; font-weight: 700; color: var(--emerald); line-height: 1; }
+  .score-box .label { font-size: .85rem; color: #A8C4BD; margin-top: 4px; letter-spacing: .5px; }
+  .score-box .eval { margin-top: 14px; font-size: .92rem; color: #D6E8E3; }
+
+  /* ================= PRACTICUM ACCORDION ================= */
+  .case-card {
+    background: var(--white); border-radius: 14px; margin-bottom: 14px;
+    border: 1px solid var(--border); overflow: hidden;
+  }
+  .case-header {
+    padding: 18px 22px; cursor: pointer; display: flex;
+    justify-content: space-between; align-items: center; transition: background .2s;
+    gap: 12px;
+  }
+  .case-header:hover { background: var(--mint); }
+  .case-header h3 { font-size: .97rem; color: var(--dark); }
+  .case-header .sub { font-size: .76rem; color: var(--muted); margin-top: 2px; }
+  .toggle-icon { font-size: 1rem; color: var(--emerald); transition: transform .3s; flex-shrink: 0; }
+  .toggle-icon.open { transform: rotate(180deg); }
+  .case-body { max-height: 0; overflow: hidden; transition: max-height .35s ease; padding: 0 22px; }
+  .case-body.open { max-height: 2500px; padding: 0 22px 22px; }
+  .case-body h4 { color: var(--dark); margin: 14px 0 6px; font-size: .9rem; }
+  .case-body p, .case-body li { font-size: .89rem; margin-bottom: 5px; }
+  .case-body ul { margin-left: 20px; }
+  .data-table {
+    width: 100%; border-collapse: collapse; margin: 8px 0; font-size: .85rem;
+  }
+  .data-table th, .data-table td {
+    border: 1px solid var(--border); padding: 8px 10px; text-align: left;
+  }
+  .data-table th { background: var(--mint); color: var(--dark); font-weight: 600; }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; padding: 76px 18px 48px; }
+    .hamburger { display: flex; }
+    .page-header h2 { font-size: 1.4rem; }
+    .welcome { padding: 22px 22px; }
+    .welcome h2 { font-size: 1.25rem; }
+    .content-card { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<button class="hamburger" onclick="toggleSidebar()">☰</button>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">
+    <h1>CHEMISTRY <span>STUDY HUB</span></h1>
+    <p>Kimia Dasar I · Persiapan UAS</p>
+  </div>
+  <nav>
+    <div class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
+      <span class="nav-icon">🏠</span> Beranda
+    </div>
+    <div class="nav-item" data-page="materials" onclick="showPage('materials')">
+      <span class="nav-icon">📚</span> Study Materials
+    </div>
+    <div class="nav-item" data-page="calculator" onclick="showPage('calculator')">
+      <span class="nav-icon">🧮</span> Chem Calculator
+    </div>
+    <div class="nav-item" data-page="practicum" onclick="showPage('practicum')">
+      <span class="nav-icon">🔬</span> Practicum Analysis
+    </div>
+    <div class="nav-item" data-page="uas" onclick="showPage('uas')">
+      <span class="nav-icon">🎯</span> UAS Preparation
+    </div>
+  </nav>
+  <div class="sidebar-footer">© 2026 · Chemistry Study Hub</div>
+</aside>
+
+<main class="main">
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="page active" id="page-dashboard">
+    <div class="welcome">
+      <h2>Selamat Datang di Chemistry Study Hub</h2>
+      <p>Media pembelajaran interaktif untuk mahasiswa Kimia Dasar I. Pelajari materi, hitung dengan langkah lengkap, analisis praktikum, dan uji kesiapan UAS dalam satu tempat.</p>
+      <div class="badges">
+        <span class="badge">Asam Basa</span>
+        <span class="badge">Buffer & Titrasi</span>
+        <span class="badge">Pengantar Kimia Organik</span>
+      </div>
+    </div>
+    <div class="cards-grid">
+      <div class="feature-card" onclick="showPage('materials')">
+        <div class="icon">📚</div>
+        <h3>Study Materials</h3>
+        <p>Ringkasan teori, rumus penting, contoh soal & poin kunci UAS.</p>
+      </div>
+      <div class="feature-card" onclick="showPage('calculator')">
+        <div class="icon">🧮</div>
+        <h3>Chem Calculator</h3>
+        <p>pH/pOH, buffer, titrasi & IHD dengan langkah perhitungan.</p>
+      </div>
+      <div class="feature-card" onclick="showPage('practicum')">
+        <div class="icon">🔬</div>
+        <h3>Practicum Analysis</h3>
+        <p>Studi kasus data pengamatan + analisis fenomena kimia.</p>
+      </div>
+      <div class="feature-card" onclick="showPage('uas')">
+        <div class="icon">🎯</div>
+        <h3>UAS Preparation</h3>
+        <p>Latihan pilihan ganda dengan skor & pembahasan tiap soal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STUDY MATERIALS ============ -->
+  <section class="page" id="page-materials">
+    <div class="page-header">
+      <h2>Study Materials</h2>
+      <p>Rangkuman materi, rumus, contoh soal, dan poin penting persiapan UAS.</p>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="showMaterialTab('asam', this)">Asam Basa</button>
+      <button class="tab-btn" onclick="showMaterialTab('buffer', this)">Buffer & Titrasi</button>
+      <button class="tab-btn" onclick="showMaterialTab('organik', this)">Kimia Organik</button>
+    </div>
+
+    <!-- ASAM BASA -->
+    <div class="material-content" id="mat-asam">
+      <div class="content-card">
+        <h3>1. Pengertian Asam dan Basa</h3>
+        <p>Terdapat tiga teori utama yang menjelaskan asam dan basa:</p>
+        <ul>
+          <li><strong>Arrhenius:</strong> Asam menghasilkan ion H⁺ dalam air; basa menghasilkan ion OH⁻.</li>
+          <li><strong>Bronsted–Lowry:</strong> Asam adalah <em>donor proton</em> (H⁺); basa adalah <em>akseptor proton</em>.</li>
+          <li><strong>Lewis:</strong> Asam menerima pasangan elektron; basa mendonorkan pasangan elektron.</li>
+        </ul>
+        <div class="key-point"><strong>Ingat:</strong> Setiap asam Bronsted memiliki basa konjugasi (setelah melepas H⁺), dan sebaliknya. Contoh: CH₃COOH ⇌ CH₃COO⁻ + H⁺ (CH₃COO⁻ = basa konjugasi).</div>
+      </div>
+
+      <div class="content-card">
+        <h3>2. Kekuatan Asam dan Basa</h3>
+        <h4>Asam Kuat (terionisasi sempurna)</h4>
+        <p>HCl, HBr, HI, HNO₃, H₂SO₄, HClO₄.</p>
+        <h4>Asam Lemah (terionisasi sebagian)</h4>
+        <p>CH₃COOH, H₂CO₃, H₃PO₄, HF, HCN.</p>
+        <h4>Basa Kuat</h4>
+        <p>NaOH, KOH, Ca(OH)₂, Ba(OH)₂.</p>
+        <h4>Basa Lemah</h4>
+        <p>NH₃, amina (R–NH₂).</p>
+      </div>
+
+      <div class="content-card">
+        <h3>3. pH dan pOH</h3>
+        <div class="formula-box">
+          pH = −log [H⁺]<br>
+          pOH = −log [OH⁻]<br>
+          pH + pOH = 14 &nbsp;&nbsp;(pada 25 °C)<br>
+          Kw = [H⁺][OH⁻] = 1 × 10⁻¹⁴
+        </div>
+        <h4>Rumus [H⁺] dan [OH⁻]</h4>
+        <div class="formula-box">
+          Asam kuat: [H⁺] = M × valensi H⁺<br>
+          Basa kuat: [OH⁻] = M × valensi OH⁻<br>
+          Asam lemah: [H⁺] = √(Ka × M)<br>
+          Basa lemah: [OH⁻] = √(Kb × M)
+        </div>
+        <p>Hubungan Ka dan Kb konjugat: <strong>Ka × Kb = Kw = 10⁻¹⁴</strong>.</p>
+        <div class="example-box">
+          <h5>Contoh Soal 1</h5>
+          <p>Hitung pH larutan HCl 0,01 M.</p>
+          <p><strong>Pembahasan:</strong> HCl asam kuat → [H⁺] = 0,01 = 10⁻² M. pH = −log(10⁻²) = <strong>2</strong>.</p>
+        </div>
+        <div class="example-box">
+          <h5>Contoh Soal 2</h5>
+          <p>Hitung pH CH₃COOH 0,1 M jika Ka = 1,8 × 10⁻⁵.</p>
+          <p><strong>Pembahasan:</strong> [H⁺] = √(1,8×10⁻⁵ × 0,1) = √(1,8×10⁻⁶) ≈ 1,34×10⁻³ M.<br>
+          pH = −log(1,34×10⁻³) ≈ <strong>2,87</strong>.</p>
+        </div>
+        <div class="example-box">
+          <h5>Contoh Soal 3</h5>
+          <p>Hitung pH larutan NaOH 0,001 M.</p>
+          <p><strong>Pembahasan:</strong> NaOH basa kuat → [OH⁻] = 10⁻³ M. pOH = 3 → pH = 14 − 3 = <strong>11</strong>.</p>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <h3>4. Poin Penting untuk UAS</h3>
+        <ul>
+          <li>Hafalkan daftar asam & basa kuat — sering muncul di soal cepat.</li>
+          <li>pH + pOH = 14 hanya berlaku pada suhu 25 °C.</li>
+          <li>Pada konsentrasi sama, pH asam lemah <em>lebih tinggi</em> daripada asam kuat.</li>
+          <li>Asam kuat dengan valensi 2 (misal H₂SO₄) → [H⁺] = 2 × M.</li>
+          <li>Perhatikan satuan konsentrasi (M = mol/L).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- BUFFER & TITRASI -->
+    <div class="material-content" id="mat-buffer" style="display:none">
+      <div class="content-card">
+        <h3>1. Larutan Penyangga (Buffer)</h3>
+        <p>Buffer adalah larutan yang mampu <strong>mempertahankan pH</strong> ketika ditambahkan sedikit asam atau basa, atau ketika diencerkan.</p>
+        <h4>Jenis Buffer</h4>
+        <ul>
+          <li><strong>Buffer asam:</strong> asam lemah + basa konjugasinya, contoh CH₃COOH / CH₃COO⁻.</li>
+          <li><strong>Buffer basa:</strong> basa lemah + asam konjugasinya, contoh NH₃ / NH₄⁺.</li>
+        </ul>
+        <div class="formula-box">
+          pH = pKa + log([A⁻] / [HA])&nbsp;&nbsp;(buffer asam)<br>
+          pOH = pKb + log([BH⁺] / [B])&nbsp;&nbsp;(buffer basa)<br>
+          pH = 14 − pOH
+        </div>
+        <p>Buffer paling efektif bekerja ketika <strong>pH ≈ pKa</strong> (rasio [A⁻]/[HA] ≈ 1:1).</p>
+        <div class="example-box">
+          <h5>Contoh Soal 1</h5>
+          <p>Buffer dengan pKa = 4,74; [CH₃COO⁻] = 0,1 M; [CH₃COOH] = 0,2 M. Hitung pH.</p>
+          <p><strong>Pembahasan:</strong> pH = 4,74 + log(0,1/0,2) = 4,74 + log(0,5) = 4,74 − 0,30 = <strong>4,44</strong>.</p>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <h3>2. Titrasi Asam–Basa</h3>
+        <p>Titrasi digunakan untuk menentukan konsentrasi suatu larutan dengan menambahkan larutan standar yang diketahui konsentrasinya.</p>
+        <h4>Rumus Titrasi</h4>
+        <div class="formula-box">
+          M₁ × V₁ = M₂ × V₂&nbsp;&nbsp;(untuk asam–basa dengan valensi sama)<br>
+          mol asam = mol basa (di titik ekuivalen)
+        </div>
+        <h4>pH di Titik Ekuivalen</h4>
+        <ul>
+          <li><strong>Asam kuat + basa kuat:</strong> pH = 7 (garam tidak terhidrolisis).</li>
+          <li><strong>Asam lemah + basa kuat:</strong> pH &gt; 7 (hidrolisis basa konjugasi).</li>
+          <li><strong>Asam kuat + basa lemah:</strong> pH &lt; 7 (hidrolisis asam konjugasi).</li>
+        </ul>
+        <div class="example-box">
+          <h5>Contoh Soal 2</h5>
+          <p>10 mL HCl 0,1 M dititrasi dengan NaOH 0,1 M. Berapa volume NaOH yang dibutuhkan di titik ekuivalen?</p>
+          <p><strong>Pembahasan:</strong> M₁V₁ = M₂V₂ → 0,1 × 10 = 0,1 × V₂ → V₂ = <strong>10 mL</strong>.</p>
+        </div>
+        <div class="key-point"><strong>Ingat:</strong> Titik ekuivalen (mol setara) ≠ titik akhir titrasi (saat indikator berubah warna), meskipun keduanya biasanya berdekatan.</div>
+      </div>
+
+      <div class="content-card">
+        <h3>3. Poin Penting untuk UAS</h3>
+        <ul>
+          <li>Buffer paling stabil pada pH = pKa (atau pOH = pKb).</li>
+          <li>Perhatikan perbandingan mol saat mencampur asam & basa (bisa terbentuk buffer atau garam).</li>
+          <li>Pemilihan indikator: rentang pH indikator harus mencakup pH titik ekuivalen.</li>
+          <li>Fenolftalein (PP): 8,2 – 10,0 → cocok untuk titrasi asam kuat + basa kuat.</li>
+          <li>Metil jingga: 3,1 – 4,4 → cocok untuk titrasi asam kuat + basa lemah.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- KIMIA ORGANIK -->
+    <div class="material-content" id="mat-organik" style="display:none">
+      <div class="content-card">
+        <h3>1. Karakteristik Unsur Karbon</h3>
+        <p>Kimia organik adalah cabang kimia yang mempelajari senyawa karbon.</p>
+        <ul>
+          <li>Karbon memiliki <strong>4 elektron valensi</strong> (konfigurasi 2s² 2p²).</li>
+          <li>Dapat membentuk 4 ikatan kovalen agar oktet.</li>
+          <li>Mampu berikatan dengan sesama karbon (<strong>katenasi</strong>) membentuk rantai panjang, bercabang, atau cincin.</li>
+          <li>Dapat membentuk ikatan tunggal, rangkap dua (C=C), atau rangkap tiga (C≡C).</li>
+        </ul>
+      </div>
+
+      <div class="content-card">
+        <h3>2. Penggolongan Hidrokarbon</h3>
+        <h4>A. Alifatik (tidak mengandung cincin benzena)</h4>
+        <div class="formula-box">
+          Alkana: CnH₂ₙ₊₂&nbsp;&nbsp;(ikatan tunggal)<br>
+          Alkena: CnH₂ₙ&nbsp;&nbsp;(minimal satu C=C)<br>
+          Alkuna: CnH₂ₙ₋₂&nbsp;&nbsp;(minimal satu C≡C)<br>
+          Sikloalkana: CnH₂ₙ&nbsp;&nbsp;(rantai membentuk cincin)
+        </div>
+        <h4>B. Aromatik</h4>
+        <p>Mengandung cincin benzena siklik dengan ikatan rangkap terkonjugasi (contoh: benzena C₆H₆, toluena).</p>
+        <h4>Deret Alkana (10 pertama)</h4>
+        <table class="data-table">
+          <tr><th>Rumus</th><th>Jumlah C</th><th>Nama</th></tr>
+          <tr><td>CH₄</td><td>1</td><td>Metana</td></tr>
+          <tr><td>C₂H₆</td><td>2</td><td>Etana</td></tr>
+          <tr><td>C₃H₈</td><td>3</td><td>Propana</td></tr>
+          <tr><td>C₄H₁₀</td><td>4</td><td>Butana</td></tr>
+          <tr><td>C₅H₁₂</td><td>5</td><td>Pentana</td></tr>
+          <tr><td>C₆H₁₄</td><td>6</td><td>Heksana</td></tr>
+          <tr><td>C₇H₁₆</td><td>7</td><td>Heptana</td></tr>
+          <tr><td>C₈H₁₈</td><td>8</td><td>Oktana</td></tr>
+          <tr><td>C₉H₂₀</td><td>9</td><td>Nonana</td></tr>
+          <tr><td>C₁₀H₂₂</td><td>10</td><td>Dekana</td></tr>
+        </table>
+      </div>
+
+      <div class="content-card">
+        <h3>3. Tata Nama Alkana (IUPAC)</h3>
+        <ol>
+          <li>Tentukan rantai karbon terpanjang sebagai rantai induk.</li>
+          <li>Beri nomor dari ujung yang paling dekat dengan cabang.</li>
+          <li>Tulis: <em>nomor cabang – nama cabang – nama rantai induk</em>.</li>
+          <li>Jika cabang lebih dari satu, urutkan sesuai abjad (etil, metil, propil, ...).</li>
+        </ol>
+        <div class="example-box">
+          <h5>Contoh</h5>
+          <p>CH₃–CH(CH₃)–CH₂–CH₃ → rantai terpanjang 4 C (butana), cabang metil di posisi 2 → <strong>2-metilbutana</strong>.</p>
+          <p>CH₃–C(CH₃)₂–CH₂–CH(CH₃)–CH₂–CH₃ → <strong>2,2,4-trimetilheksana</strong>.</p>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <h3>4. Isomer dan Konformasi</h3>
+        <h4>Isomer Struktur</h4>
+        <p>Molekul dengan rumus molekul sama tetapi struktur berbeda.</p>
+        <ul>
+          <li>C₄H₁₀ memiliki 2 isomer: <strong>n-butana</strong> (lurus) dan <strong>isobutana</strong> / 2-metilpropana (bercabang).</li>
+          <li>Semakin panjang rantai karbon → semakin banyak isomer.</li>
+        </ul>
+        <h4>Konformasi Etana</h4>
+        <ul>
+          <li><strong>Staggered (terbuka):</strong> atom-atom saling menjauh, lebih stabil.</li>
+          <li><strong>Eclipsed (gerhana):</strong> atom-atom sejajar, kurang stabil karena tolakan.</li>
+        </ul>
+        <h4>Konformasi Sikloheksana</h4>
+        <ul>
+          <li><strong>Kursi (chair):</strong> paling stabil, sudut ikatan ≈ 109,5°, semua ikatan staggered.</li>
+          <li><strong>Perahu (boat):</strong> kurang stabil karena tolakan H pada posisi <em>flagpole</em>.</li>
+        </ul>
+      </div>
+
+      <div class="content-card">
+        <h3>5. Sifat Fisis dan Reaksi Alkana</h3>
+        <h4>Sifat Fisis</h4>
+        <ul>
+          <li>Titik didih/leleh relatif rendah.</li>
+          <li>Semakin panjang rantai → semakin tinggi titik didih/leleh.</li>
+          <li>Isomer bercabang memiliki titik didih lebih rendah dibanding rantai lurus.</li>
+        </ul>
+        <h4>Reaksi Alkana</h4>
+        <ul>
+          <li><strong>Oksidasi (pembakaran):</strong> C₂H₆ + 7/2 O₂ → 2 CO₂ + 3 H₂O.</li>
+          <li><strong>Substitusi dengan halogen:</strong> CH₄ + Cl₂ → CH₃Cl + HCl (dengan bantuan cahaya/UV).</li>
+          <li><strong>Alkena</strong> lebih reaktif: mengalami reaksi <em>adisi</em> (misal adisi Br₂ menghilangkan warna bromin).</li>
+        </ul>
+      </div>
+
+      <div class="content-card">
+        <h3>6. Poin Penting untuk UAS</h3>
+        <ul>
+          <li>Hafalkan rumus umum alkana, alkena, alkuna, dan sikloalkana.</li>
+          <li>Latih tata nama IUPAC (rantai terpanjang + penomoran terdekat cabang).</li>
+          <li>Bedakan reaksi <em>substitusi</em> (alkana) vs <em>adisi</em> (alkena/alkuna).</li>
+          <li>Hafalkan contoh isomer C₄H₁₀ dan C₅H₁₂.</li>
+          <li>Pahami mengapa konformasi kursi lebih stabil daripada perahu.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section class="page" id="page-calculator">
+    <div class="page-header">
+      <h2>Chem Calculator</h2>
+      <p>Kalkulator kimia dengan langkah perhitungan lengkap (Diketahui → Rumus → Substitusi → Hasil).</p>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="showCalcTab('ph', this)">pH & pOH</button>
+      <button class="tab-btn" onclick="showCalcTab('buffer', this)">Buffer</button>
+      <button class="tab-btn" onclick="showCalcTab('titrasi', this)">Titrasi</button>
+      <button class="tab-btn" onclick="showCalcTab('ihd', this)">IHD</button>
+    </div>
+
+    <!-- pH & pOH -->
+    <div class="calc-content" id="calc-ph">
+      <div class="content-card">
+        <h3>Kalkulator pH & pOH</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Jenis Larutan</label>
+            <select id="ph-type" onchange="updatePHFields()">
+              <option value="strong-acid">Asam Kuat</option>
+              <option value="strong-base">Basa Kuat</option>
+              <option value="weak-acid">Asam Lemah</option>
+              <option value="weak-base">Basa Lemah</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Konsentrasi (M)</label>
+            <input type="number" id="ph-m" step="any" placeholder="mis. 0.01">
+            <small>Molaritas larutan (mol/L)</small>
+          </div>
+          <div class="form-group" id="ph-val-group">
+            <label>Jumlah Ion (valensi)</label>
+            <input type="number" id="ph-val" step="1" min="1" value="1">
+            <small>Contoh H₂SO₄ = 2; NaOH = 1</small>
+          </div>
+          <div class="form-group" id="ph-k-group" style="display:none">
+            <label id="ph-k-label">Ka</label>
+            <input type="number" id="ph-k" step="any" placeholder="mis. 1.8e-5">
+            <small>Konstanta ionisasi (bisa tulis 1.8e-5)</small>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="calcPH()">Hitung</button>
+        </div>
+        <div class="result-box" id="ph-result"></div>
+      </div>
+    </div>
+
+    <!-- BUFFER -->
+    <div class="calc-content" id="calc-buffer" style="display:none">
+      <div class="content-card">
+        <h3>Kalkulator pH Larutan Buffer</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Jenis Buffer</label>
+            <select id="buf-type">
+              <option value="acid">Buffer Asam (HA / A⁻)</option>
+              <option value="base">Buffer Basa (B / BH⁺)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>pKa (atau pKb)</label>
+            <input type="number" id="buf-pk" step="any" placeholder="mis. 4.74">
+            <small>pKa = −log Ka; pKb = −log Kb</small>
+          </div>
+          <div class="form-group">
+            <label>Konsentrasi Basa Konjugasi [A⁻] (M)</label>
+            <input type="number" id="buf-a" step="any" placeholder="mis. 0.1">
+          </div>
+          <div class="form-group">
+            <label>Konsentrasi Asam Lemah [HA] (M)</label>
+            <input type="number" id="buf-ha" step="any" placeholder="mis. 0.2">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="calcBuffer()">Hitung pH</button>
+        </div>
+        <div class="result-box" id="buf-result"></div>
+      </div>
+    </div>
+
+    <!-- TITRASI -->
+    <div class="calc-content" id="calc-titrasi" style="display:none">
+      <div class="content-card">
+        <h3>Kalkulator Titrasi (M₁V₁ = M₂V₂)</h3>
+        <p style="font-size:.85rem;color:var(--muted);">Isi 3 dari 4 nilai berikut, lalu klik Hitung untuk mencari nilai yang kosong.</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>M₁ (M)</label>
+            <input type="number" id="t-m1" step="any" placeholder="mis. 0.1">
+          </div>
+          <div class="form-group">
+            <label>V₁ (mL)</label>
+            <input type="number" id="t-v1" step="any" placeholder="mis. 10">
+          </div>
+          <div class="form-group">
+            <label>M₂ (M)</label>
+            <input type="number" id="t-m2" step="any" placeholder="mis. 0.1">
+          </div>
+          <div class="form-group">
+            <label>V₂ (mL)</label>
+            <input type="number" id="t-v2" step="any" placeholder="kosongkan yang dicari">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="calcTitrasi()">Hitung</button>
+          <button class="btn btn-secondary" onclick="clearTitrasi()">Reset</button>
+        </div>
+        <div class="result-box" id="t-result"></div>
+      </div>
+    </div>
+
+    <!-- IHD -->
+    <div class="calc-content" id="calc-ihd" style="display:none">
+      <div class="content-card">
+        <h3>Kalkulator IHD (Index of Hydrogen Deficiency)</h3>
+        <p style="font-size:.85rem;color:var(--muted);">IHD menunjukkan jumlah ikatan π dan/atau cincin dalam molekul organik.</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Jumlah Atom C</label>
+            <input type="number" id="ihd-c" step="1" min="0" placeholder="mis. 6">
+          </div>
+          <div class="form-group">
+            <label>Jumlah Atom H</label>
+            <input type="number" id="ihd-h" step="1" min="0" placeholder="mis. 6">
+          </div>
+          <div class="form-group">
+            <label>Jumlah Atom N</label>
+            <input type="number" id="ihd-n" step="1" min="0" value="0">
+          </div>
+          <div class="form-group">
+            <label>Jumlah Atom Halogen (X)</label>
+            <input type="number" id="ihd-x" step="1" min="0" value="0">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="calcIHD()">Hitung IHD</button>
+        </div>
+        <div class="result-box" id="ihd-result"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRACTICUM ============ -->
+  <section class="page" id="page-practicum">
+    <div class="page-header">
+      <h2>Practicum Analysis</h2>
+      <p>Studi kasus data pengamatan praktikum: analisis fenomena, hubungan dengan teori, dan kesimpulan.</p>
+    </div>
+
+    <!-- Case 1 -->
+    <div class="case-card">
+      <div class="case-header" onclick="toggleCase(1)">
+        <div>
+          <h3>Kasus 1 — Titrasi HCl dengan NaOH & Indikator Fenolftalein</h3>
+          <div class="sub">Topik: Titrasi Asam–Basa</div>
+        </div>
+        <span class="toggle-icon" id="case-icon-1">▼</span>
+      </div>
+      <div class="case-body" id="case-body-1">
+        <h4>Data Pengamatan</h4>
+        <table class="data-table">
+          <tr><th>Parameter</th><th>Nilai</th></tr>
+          <tr><td>Volume HCl</td><td>25 mL</td></tr>
+          <tr><td>Konsentrasi HCl</td><td>0,1 M</td></tr>
+          <tr><td>Konsentrasi NaOH</td><td>0,1 M</td></tr>
+          <tr><td>Indikator</td><td>Fenolftalein (PP)</td></tr>
+          <tr><td>Perubahan warna</td><td>Tidak berwarna → merah muda pada ± 25 mL</td></tr>
+        </table>
+        <h4>Analisis Fenomena</h4>
+        <p>HCl adalah asam kuat dan NaOH adalah basa kuat. Saat NaOH ditambahkan, ion OH⁻ menetralkan ion H⁺ dari HCl. Selama titrasi berlangsung, pH naik perlahan, kemudian melonjak tajam di sekitar titik ekuivalen (pH ≈ 7). Indikator PP mulai berubah warna pada pH 8,2 sehingga perubahan warna terjadi sedikit setelah titik ekuivalen.</p>
+        <h4>Hubungan dengan Teori</h4>
+        <ul>
+          <li>Titik ekuivalen asam kuat + basa kuat terjadi pada pH = 7 (garam NaCl tidak terhidrolisis).</li>
+          <li>M₁V₁ = M₂V₂ → 0,1 × 25 = 0,1 × V₂ → V₂ = 25 mL (sesuai pengamatan).</li>
+          <li>PP (rentang 8,2–10,0) cocok untuk titrasi ini karena masih berada di sekitar lonjakan pH.</li>
+        </ul>
+        <h4>Kesimpulan</h4>
+        <p>Volume NaOH yang dibutuhkan untuk mencapai titik ekuivalen adalah <strong>25 mL</strong>, sesuai perhitungan stoikiometri. Perubahan warna PP menandai berakhirnya titrasi.</p>
+      </div>
+    </div>
+
+    <!-- Case 2 -->
+    <div class="case-card">
+      <div class="case-header" onclick="toggleCase(2)">
+        <div>
+          <h3>Kasus 2 — Ketahanan pH Buffer vs Air Murni</h3>
+          <div class="sub">Topik: Buffer</div>
+        </div>
+        <span class="toggle-icon" id="case-icon-2">▼</span>
+      </div>
+      <div class="case-body" id="case-body-2">
+        <h4>Data Pengamatan</h4>
+        <table class="data-table">
+          <tr><th>Sampel</th><th>pH Awal</th><th>pH Setelah + 1 mL HCl 0,1 M</th></tr>
+          <tr><td>Buffer CH₃COOH/CH₃COO⁻</td><td>4,74</td><td>4,73</td></tr>
+          <tr><td>Air murni</td><td>7,00</td><td>± 3,00</td></tr>
+        </table>
+        <h4>Analisis Fenomena</h4>
+        <p>Penambahan HCl (sumber H⁺) ke dalam buffer hanya sedikit mengubah pH karena ion H⁺ dinetralkan oleh basa konjugasi CH₃COO⁻, membentuk CH₃COOH. Sebaliknya, pada air murni tidak ada spesi yang menetralkan H⁺ sehingga pH turun drastis.</p>
+        <h4>Hubungan dengan Teori</h4>
+        <ul>
+          <li>Reaksi pada buffer: CH₃COO⁻ + H⁺ → CH₃COOH.</li>
+          <li>Henderson–Hasselbalch: pH = pKa + log([A⁻]/[HA]); perubahan kecil rasio → perubahan pH kecil.</li>
+          <li>Kapasitas buffer terbatas — jika asam kuat ditambahkan berlebihan, komponen buffer habis dan pH melonjak.</li>
+        </ul>
+        <h4>Kesimpulan</h4>
+        <p>Larutan buffer terbukti mampu <strong>mempertahankan pH</strong> ketika ditambah sedikit asam, sedangkan air murni tidak memiliki kemampuan tersebut.</p>
+      </div>
+    </div>
+
+    <!-- Case 3 -->
+    <div class="case-card">
+      <div class="case-header" onclick="toggleCase(3)">
+        <div>
+          <h3>Kasus 3 — Perbandingan pH Asam Kuat vs Asam Lemah</h3>
+          <div class="sub">Topik: Asam Basa</div>
+        </div>
+        <span class="toggle-icon" id="case-icon-3">▼</span>
+      </div>
+      <div class="case-body" id="case-body-3">
+        <h4>Data Pengamatan</h4>
+        <table class="data-table">
+          <tr><th>Larutan</th><th>Konsentrasi</th><th>pH terukur</th></tr>
+          <tr><td>HCl</td><td>0,1 M</td><td>1,00</td></tr>
+          <tr><td>CH₃COOH</td><td>0,1 M</td><td>2,87</td></tr>
+        </table>
+        <h4>Analisis Fenomena</h4>
+        <p>Meskipun konsentrasinya sama, pH HCl jauh lebih rendah daripada CH₃COOH. HCl terionisasi sempurna menghasilkan [H⁺] = 0,1 M. CH₃COOH hanya terionisasi sebagian, sehingga [H⁺] jauh lebih kecil (≈ 1,34 × 10⁻³ M).</p>
+        <h4>Hubungan dengan Teori</h4>
+        <ul>
+          <li>Asam kuat: [H⁺] = M × valensi = 0,1 × 1 = 0,1 M → pH = 1.</li>
+          <li>Asam lemah: [H⁺] = √(Ka × M) = √(1,8×10⁻⁵ × 0,1) ≈ 1,34×10⁻³ M → pH ≈ 2,87.</li>
+          <li>Nilai Ka menjadi ukuran kekuatan asam lemah.</li>
+        </ul>
+        <h4>Kesimpulan</h4>
+        <p>Pada konsentrasi sama, <strong>pH asam lemah lebih tinggi</strong> (kurang asam) dibandingkan asam kuat, karena ionisasinya tidak sempurna.</p>
+      </div>
+    </div>
+
+    <!-- Case 4 -->
+    <div class="case-card">
+      <div class="case-header" onclick="toggleCase(4)">
+        <div>
+          <h3>Kasus 4 — Uji Bromin untuk Ikatan Rangkap (Alkena vs Alkana)</h3>
+          <div class="sub">Topik: Kimia Organik</div>
+        </div>
+        <span class="toggle-icon" id="case-icon-4">▼</span>
+      </div>
+      <div class="case-body" id="case-body-4">
+        <h4>Data Pengamatan</h4>
+        <table class="data-table">
+          <tr><th>Sampel</th><th>+ Air Bromin (Br₂)</th><th>Hasil</th></tr>
+          <tr><td>Heksana (alkana)</td><td>Warna kuning-coklat bromin tetap</td><td>Negatif</td></tr>
+          <tr><td>Heksena (alkena)</td><td>Warna bromin menghilang</td><td>Positif</td></tr>
+        </table>
+        <h4>Analisis Fenomena</h4>
+        <p>Alkena memiliki ikatan π pada C=C yang reaktif. Br₂ mengalami <em>adisi</em> pada ikatan rangkap sehingga warna bromin (kuning-coklat) menghilang. Alkana hanya memiliki ikatan σ yang stabil; tidak bereaksi dengan Br₂ pada kondisi biasa (tanpa UV), sehingga warna tetap.</p>
+        <h4>Hubungan dengan Teori</h4>
+        <ul>
+          <li>Alkana → reaksi substitusi (butuh cahaya/UV).</li>
+          <li>Alkena/alkuna → reaksi adisi (ikatan π lebih reaktif).</li>
+          <li>Uji bromin adalah uji kualitatif untuk membedakan senyawa jenuh (alkana) dan tak jenuh (alkena/alkuna).</li>
+        </ul>
+        <h4>Kesimpulan</h4>
+        <p>Sampel heksena <strong>positif mengandung ikatan rangkap</strong> (warna bromin hilang), sedangkan heksana tidak mengandung ikatan rangkap.</p>
+      </div>
+    </div>
+
+    <!-- Case 5 -->
+    <div class="case-card">
+      <div class="case-header" onclick="toggleCase(5)">
+        <div>
+          <h3>Kasus 5 — Kestabilan Konformasi Sikloheksana (Kursi vs Perahu)</h3>
+          <div class="sub">Topik: Kimia Organik</div>
+        </div>
+        <span class="toggle-icon" id="case-icon-5">▼</span>
+      </div>
+      <div class="case-body" id="case-body-5">
+        <h4>Data Pengamatan Model</h4>
+        <ul>
+          <li>Konformasi <strong>kursi</strong>: semua atom H pada posisi staggered, sudut ikatan ≈ 109,5°.</li>
+          <li>Konformasi <strong>perahu</strong>: terdapat dua atom H berdekatan di posisi <em>flagpole</em> yang saling menolak.</li>
+        </ul>
+        <h4>Analisis Fenomena</h4>
+        <p>Pada konformasi kursi, ikatan-ikatan C–H tersusun bergantian (staggered) sehingga tolakan antaratom minimum. Pada perahu, dua atom H pada ujung "haluan" dan "buritan" sangat berdekatan sehingga terjadi tolakan sterik.</p>
+        <h4>Hubungan dengan Teori</h4>
+        <ul>
+          <li>Semakin kecil tolakan sterik → semakin stabil konformasi.</li>
+          <li>Konformasi kursi adalah konformasi paling stabil untuk sikloheksana.</li>
+          <li>Perahu juga memiliki tolakan <em>eclipsed</em> pada empat pasang ikatan C–H.</li>
+        </ul>
+        <h4>Kesimpulan</h4>
+        <p><strong>Konformasi kursi lebih stabil</strong> daripada konformasi perahu karena tolakan sterik dan <em>torsional strain</em> lebih kecil.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UAS PREPARATION ============ -->
+  <section class="page" id="page-uas">
+    <div class="page-header">
+      <h2>UAS Preparation</h2>
+      <p>Latihan pilihan ganda mencakup Asam Basa, Buffer & Titrasi, dan Kimia Organik. Pilih jawaban, lihat pembahasan, lalu lihat skor akhir.</p>
+    </div>
+
+    <div id="quiz-list"></div>
+
+    <div class="btn-row" style="justify-content:center; margin-top:8px;">
+      <button class="btn" onclick="showScore()">Selesai & Lihat Skor</button>
+      <button class="btn btn-secondary" onclick="resetQuiz()">Ulangi Latihan</button>
+    </div>
+
+    <div class="score-box" id="score-box"></div>
+  </section>
+
+</main>
+
+<script>
+/* =======================================================
+   NAVIGASI
+======================================================= */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + id);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const nav = document.querySelector(`.nav-item[data-page="${id}"]`);
+  if (nav) nav.classList.add('active');
+  if (window.innerWidth <= 900) {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlay').classList.remove('active');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('active');
+}
+
+/* =======================================================
+   TABS
+======================================================= */
+function showMaterialTab(id, btn) {
+  document.querySelectorAll('.material-content').forEach(m => m.style.display = 'none');
+  document.getElementById('mat-' + id).style.display = 'block';
+  document.querySelectorAll('#page-materials .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function showCalcTab(id, btn) {
+  document.querySelectorAll('.calc-content').forEach(c => c.style.display = 'none');
+  document.getElementById('calc-' + id).style.display = 'block';
+  document.querySelectorAll('#page-calculator .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* =======================================================
+   ACCORDION PRACTICUM
+======================================================= */
+function toggleCase(n) {
+  const body = document.getElementById('case-body-' + n);
+  const icon = document.getElementById('case-icon-' + n);
+  body.classList.toggle('open');
+  icon.classList.toggle('open');
+}
+
+/* =======================================================
+   FORMAT ANGKA
+======================================================= */
+function fmt(n) {
+  if (n === 0) return '0';
+  if (Math.abs(n) < 0.001 || Math.abs(n) > 100000) {
+    return n.toExponential(3).replace('e', ' × 10^').replace('+', '');
+  }
+  return Number(n.toPrecision(4)).toString();
+}
+
+/* =======================================================
+   CALCULATOR: pH & pOH
+======================================================= */
+function updatePHFields() {
+  const type = document.getElementById('ph-type').value;
+  const valGroup = document.getElementById('ph-val-group');
+  const kGroup = document.getElementById('ph-k-group');
+  const kLabel = document.getElementById('ph-k-label');
+  if (type === 'strong-acid' || type === 'strong-base') {
+    valGroup.style.display = 'block';
+    kGroup.style.display = 'none';
+  } else {
+    valGroup.style.display = 'none';
+    kGroup.style.display = 'block';
+    kLabel.textContent = (type === 'weak-acid') ? 'Ka (konstanta asam)' : 'Kb (konstanta basa)';
+  }
+}
+
+function calcPH() {
+  const type = document.getElementById('ph-type').value;
+  const M = parseFloat(document.getElementById('ph-m').value);
+  const out = document.getElementById('ph-result');
+
+  if (isNaN(M) || M <= 0) {
+    out.className = 'result-box show';
+    out.innerHTML = '<p class="error">⚠ Masukkan konsentrasi yang valid (> 0).</p>';
+    return;
+  }
+
+  let html = '';
+
+  if (type === 'strong-acid') {
+    const val = parseFloat(document.getElementById('ph-val').value) || 1;
+    const h = M * val;
+    const pH = -Math.log10(h);
+    const pOH = 14 - pH;
+    html = `
+      <h4>Diketahui</h4>
+      <p>Jenis: Asam kuat</p>
+      <p>Konsentrasi (M) = ${fmt(M)} M</p>
+      <p>Valensi H⁺ = ${val}</p>
+      <h4>Rumus</h4>
+      <p class="mono">[H⁺] = M × valensi &nbsp;&nbsp;|&nbsp;&nbsp; pH = −log[H⁺]</p>
+      <h4>Proses Substitusi</h4>
+      <p class="mono">[H⁺] = ${fmt(M)} × ${val} = ${fmt(h)} M</p>
+      <p class="mono">pH = −log(${fmt(h)}) = ${pH.toFixed(2)}</p>
+      <p class="mono">pOH = 14 − ${pH.toFixed(2)} = ${pOH.toFixed(2)}</p>
+      <h4>Hasil Akhir</h4>
+      <p>pH = <strong>${pH.toFixed(2)}</strong> &nbsp;|&nbsp; pOH = <strong>${pOH.toFixed(2)}</strong></p>
+      <p style="font-size:.8rem;color:var(--muted);margin-top:8px;">Sifat: ${pH < 7 ? 'Asam' : (pH === 7 ? 'Netral' : 'Basa')}</p>
+    `;
+  } else if (type === 'strong-base') {
+    const val = parseFloat(document.getElementById('ph-val').value) || 1;
+    const oh = M * val;
+    const pOH = -Math.log10(oh);
+    const pH = 14 - pOH;
+    html = `
+      <h4>Diketahui</h4>
+      <p>Jenis: Basa kuat</p>
+      <p>Konsentrasi (M) = ${fmt(M)} M</p>
+      <p>Valensi OH⁻ = ${val}</p>
+      <h4>Rumus</h4>
+      <p class="mono">[OH⁻] = M × valensi &nbsp;&nbsp;|&nbsp;&nbsp; pOH = −log[OH⁻] &nbsp;&nbsp;|&nbsp;&nbsp; pH = 14 − pOH</p>
+      <h4>Proses Substitusi</h4>
+      <p class="mono">[OH⁻] = ${fmt(M)} × ${val} = ${fmt(oh)} M</p>
+      <p class="mono">pOH = −log(${fmt(oh)}) = ${pOH.toFixed(2)}</p>
+      <p class="mono">pH = 14 − ${pOH.toFixed(2)} = ${pH.toFixed(2)}</p>
+      <h4>Hasil Akhir</h4>
+      <p>pOH = <strong>${pOH.toFixed(2)}</strong> &nbsp;|&nbsp; pH = <strong>${pH.toFixed(2)}</strong></p>
+      <p style="font-size:.8rem;color:var(--muted);margin-top:8px;">Sifat: ${pH < 7 ? 'Asam' : (pH === 7 ? 'Netral' : 'Basa')}</p>
+    `;
+  } else if (type === 'weak-acid') {
+    const Ka = parseFloat(document.getElementById('ph-k').value);
+    if (isNaN(Ka) || Ka <= 0) {
+      out.className = 'result-box show';
+      out.innerHTML = '<p class="error">⚠ Masukkan nilai Ka yang valid (> 0).</p>';
+      return;
+    }
+    const h = Math.sqrt(Ka * M);
+    const pH = -Math.log10(h);
+    const pOH = 14 - pH;
+    const alpha = (h / M) * 100;
+    html = `
+      <h4>Diketahui</h4>
+      <p>Jenis: Asam lemah</p>
+      <p>Konsentrasi (M) = ${fmt(M)} M</p>
+      <p>Ka = ${Ka.toExponential(3)}</p>
+      <h4>Rumus</h4>
+      <p class="mono">[H⁺] = √(Ka × M) &nbsp;&nbsp;|&nbsp;&nbsp; pH = −log[H⁺]</p>
+      <p style="font-size:.8rem;color:var(--muted);">Asumsi: Ka &lt;&lt; M sehingga ionisasi sangat kecil.</p>
+      <h4>Proses Substitusi</h4>
+      <p class="mono">[H⁺] = √(${Ka.toExponential(3)} × ${fmt(M)})</p>
+      <p class="mono">[H⁺] = √(${(Ka * M).toExponential(3)}) = ${fmt(h)} M</p>
+      <p class="mono">pH = −log(${fmt(h)}) = ${pH.toFixed(2)}</p>
+      <h4>Hasil Akhir</h4>
+      <p>pH = <strong>${pH.toFixed(2)}</strong> &nbsp;|&nbsp; pOH = <strong>${pOH.toFixed(2)}</strong></p>
+      <p class="mono" style="font-size:.82rem;color:var(--muted);margin-top:6px;">Derajat ionisasi (α) ≈ ${alpha.toFixed(2)}%</p>
+    `;
+  } else if (type === 'weak-base') {
+    const Kb = parseFloat(document.getElementById('ph-k').value);
+    if (isNaN(Kb) || Kb <= 0) {
+      out.className = 'result-box show';
+      out.innerHTML = '<p class="error">⚠ Masukkan nilai Kb yang valid (> 0).</p>';
+      return;
+    }
+    const oh = Math.sqrt(Kb * M);
+    const pOH = -Math.log10(oh);
+    const pH = 14 - pOH;
+    html = `
+      <h4>Diketahui</h4>
+      <p>Jenis: Basa lemah</p>
+      <p>Konsentrasi (M) = ${fmt(M)} M</p>
+      <p>Kb = ${Kb.toExponential(3)}</p>
+      <h4>Rumus</h4>
+      <p class="mono">[OH⁻] = √(Kb × M) &nbsp;&nbsp;|&nbsp;&nbsp; pOH = −log[OH⁻] &nbsp;&nbsp;|&nbsp;&nbsp; pH = 14 − pOH</p>
+      <p style="font-size:.8rem;color:var(--muted);">Asumsi: Kb &lt;&lt; M sehingga ionisasi sangat kecil.</p>
+      <h4>Proses Substitusi</h4>
+      <p class="mono">[OH⁻] = √(${Kb.toExponential(3)} × ${fmt(M)})</p>
+      <p class="mono">[OH⁻] = √(${(Kb * M).toExponential(3)}) = ${fmt(oh)} M</p>
+      <p class="mono">pOH = −log(${fmt(oh)}) = ${pOH.toFixed(2)}</p>
+      <p class="mono">pH = 14 − ${pOH.toFixed(2)} = ${pH.toFixed(2)}</p>
+      <h4>Hasil Akhir</h4>
+      <p>pH = <strong>${pH.toFixed(2)}</strong> &nbsp;|&nbsp; pOH = <strong>${pOH.toFixed(2)}</strong></p>
+    `;
+  }
+
+  out.className = 'result-box show';
+  out.innerHTML = html;
+}
+
+/* =======================================================
+   CALCULATOR: BUFFER
+======================================================= */
+function calcBuffer() {
+  const type = document.getElementById('buf-type').value;
+  const pk = parseFloat(document.getElementById('buf-pk').value);
+  const a = parseFloat(document.getElementById('buf-a').value);
+  const ha = parseFloat(document.getElementById('buf-ha').value);
+  const out = document.getElementById('buf-result');
+
+  if (isNaN(pk) || isNaN(a) || isNaN(ha) || a <= 0 || ha <= 0) {
+    out.className = 'result-box show';
+    out.innerHTML = '<p class="error">⚠ Isi semua nilai dengan benar (konsentrasi > 0).</p>';
+    return;
+  }
+
+  const ratio = a / ha;
+  const logRatio = Math.log10(ratio);
+  let html = '';
+
+  if (type === 'acid') {
+    const pH = pk + logRatio;
+    html = `
+      <h4>Diketahui</h4>
+      <p>Jenis buffer: Asam</p>
+      <p>pKa = ${pk}</p>
+      <p>[A⁻] = ${fmt(a)} M</p>
+      <p>[HA] = ${fmt(ha)} M</p>
+      <h4>Rumus</h4>
+      <p class="mono">pH = pKa + log([A⁻] / [HA])</p>
+      <h4>Proses Substitusi</h4>
+      <p class="mono">pH = ${pk} + log(${fmt(a)} / ${fmt(ha)})</p>
+      <p class="mono">pH = ${pk} + log(${fmt(ratio)})</p>
+      <p class="mono">pH = ${pk} + (${logRatio.toFixed(3)})</p>
+      <h4>Hasil Akhir</h4>
+      <p>pH = <strong>${pH.toFixed(2)}</strong></p>
+    `;
+  } else {
+    const pOH = pk + logRatio;
+    const pH = 14 - pOH;
+    html = `
+      <h4>Diketahui</h4>
+      <p>Jenis buffer: Basa</p>
+      <p>pKb = ${pk}</p>
+      <p>[BH⁺] = ${fmt(a)} M</p>
+      <p>[B] = ${fmt(ha)} M</p>
+      <h4>Rumus</h4>
+      <p class="mono">pOH = pKb + log([BH⁺] / [B]) &nbsp;&nbsp;|&nbsp;&nbsp; pH = 14 − pOH</p>
+      <h4>Proses Substitusi</h4>
+      <p class="mono">pOH = ${pk} + log(${fmt(a)} / ${fmt(ha)})</p>
+      <p class="mono">pOH = ${pk} + (${logRatio.toFixed(3)}) = ${pOH.toFixed(2)}</p>
+      <p class="mono">pH = 14 − ${pOH.toFixed(2)} = ${pH.toFixed(2)}</p>
+      <h4>Hasil Akhir</h4>
+      <p>pH = <strong>${pH.toFixed(2)}</strong> &nbsp;|&nbsp; pOH = <strong>${pOH.toFixed(2)}</strong></p>
+    `;
+  }
+
+  out.className = 'result-box show';
+  out.innerHTML = html;
+}
+
+/* =======================================================
+   CALCULATOR: TITRASI
+======================================================= */
+function clearTitrasi() {
+  ['t-m1', 't-v1', 't-m2', 't-v2'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('t-result').className = 'result-box';
+  document.getElementById('t-result').innerHTML = '';
+}
+
+function calcTitrasi() {
+  const m1 = document.getElementById('t-m1').value;
+  const v1 = document.getElementById('t-v1').value;
+  const m2 = document.getElementById('t-m2').value;
+  const v2 = document.getElementById('t-v2').value;
+  const out = document.getElementById('t-result');
+
+  const filled = [m1, v1, m2, v2].filter(x => x !== '' && !isNaN(parseFloat(x))).length;
+  if (filled < 3) {
+    out.className = 'result-box show';
+    out.innerHTML = '<p class="error">⚠ Isi tepat 3 nilai (kosongkan 1 nilai yang ingin dicari).</p>';
+    return;
+  }
+
+  const M1 = m1 === '' ? NaN : parseFloat(m1);
+  const V1 = v1 === '' ? NaN : parseFloat(v1);
+  const M2 = m2 === '' ? NaN : parseFloat(m2);
+  const V2 = v2 === '' ? NaN : parseFloat(v2);
+
+  let html = '';
+  const anyNaN = [M1, V1, M2, V2].some(isNaN);
+
+  if (!anyNaN) {
+    out.className = 'result-box show';
+    out.innerHTML = '<p class="error">⚠ Kosongkan satu kolom agar dapat dihitung.</p>';
+    return;
+  }
+
+  if (isNaN(V2)) {
+    if (M2 <= 0) { out.className = 'result-box show'; out.innerHTML = '<p class="error">⚠ M₂ harus > 0.</p>'; return; }
+    const result = (M1 * V1) / M2;
+    html = `
+      <h4>Diketahui</h4>
+      <p>M₁ = ${M1} M &nbsp;|&nbsp; V₁ = ${V1} mL &nbsp;|&nbsp; M₂ = ${M2} M</p>
+      <p>Dicari: V₂</p>
+      <h4>Rumus</h4>
+      <p class="mono">M₁ × V₁ = M₂ × V₂ &nbsp;→&nbsp; V₂ = (M₁ × V₁) / M₂</p>
+      <h4>Proses Substitusi</h4>
+      <p class="mono">V₂ = (${M1} × ${V1}) / ${M2}</p>
+      <p class="mono">V₂ = ${(M1 * V1).toFixed(3)} / ${M2}</p>
+      <h4>Hasil Akhir</h4>
+      <p>V₂ = <strong>${result.toFixed(2)} mL</strong></p>
+    `;
+  } else if (isNaN(V1)) {
+    if (M1 <= 0) { out.className = 'result-box show'; out.innerHTML = '<p class="error">⚠ M₁ harus > 0.</p>'; return; }
+    const result = (M2 * V2) / M1;
+    html = `
+      <h4>Diketahui</h4>
+      <p>M₁ = ${M1} M &nbsp;|&nbsp; M₂ = ${M2} M &nbsp;|&nbsp; V₂ = ${V2} mL</p>
+      <p>Dicari: V₁</p>
+      <h4>Rumus</h4>
+      <p class="mono">M₁ × V₁ = M₂ × V₂ &nbsp;→&nbsp; V₁ = (M₂ × V₂) / M₁</p>
+      <h4>Proses Substitusi</h4>
+      <p class="mono">V₁ = (${M2} × ${V2}) / ${M1}</p>
+      <p class="mono">V₁ = ${(M2 * V2).toFixed(3)} / ${M1}</p>
+      <h4>Hasil Akhir</h4>
+      <p>V₁ = <strong>${result.toFixed(2)} mL</strong></p>
+    `;
+  } else if (isNaN(M2)) {
+    if (V2 <= 0) { out.className = 'result-box show'; out.innerHTML = '<p class="error">⚠ V₂ harus > 0.</p>'; return; }
+    const result = (M1 * V1) / V2;
+    html = `
+      <h4>Diketahui</h4>
+      <p>M₁ = ${M1} M &nbsp;|&nbsp; V₁ = ${V1} mL &nbsp;|&nbsp; V₂ = ${V2} mL</p>
+      <p>Dicari: M₂</p>
+      <h4>Rumus</h4>
+      <p class="mono">M₁ × V₁ = M₂ × V₂ &nbsp;→&nbsp; M₂ = (M₁ × V₁) / V₂</p>
+      <h4>Proses Substitusi</h4>
+      <p class="mono">M₂ = (${M1} × ${V1}) / ${V2}</p>
+      <p class="mono">M₂ = ${(M1 * V1).toFixed(3)} / ${V2}</p>
+      <h4>Hasil Akhir</h4>
+      <p>M₂ = <strong>${result.toFixed(4)} M</strong></p>
+    `;
+  } else if (isNaN(M1)) {
+    if (V1 <= 0) { out.className = 'result-box show'; out.innerHTML = '<p class="error">⚠ V₁ harus > 0.</p>'; return; }
+    const result = (M2 * V2) / V1;
+    html = `
+      <h4>Diketahui</h4>
+      <p>V₁ = ${V1} mL &nbsp;|&nbsp; M₂ = ${M2} M &nbsp;|&nbsp; V₂ = ${V2} mL</p>
+      <p>Dicari: M₁</p>
+      <h4>Rumus</h4>
+      <p class="mono">M₁ × V₁ = M₂ × V₂ &nbsp;→&nbsp; M₁ = (M₂ × V₂) / V₁</p>
+      <h4>Proses Substitusi</h4>
+      <p class="mono">M₁ = (${M2} × ${V2}) / ${V1}</p>
+      <p class="mono">M₁ = ${(M2 * V2).toFixed(3)} / ${V1}</p>
+      <h4>Hasil Akhir</h4>
+      <p>M₁ = <strong>${result.toFixed(4)} M</strong></p>
+    `;
+  }
+
+  out.className = 'result-box show';
+  out.innerHTML = html;
+}
+
+/* =======================================================
+   CALCULATOR: IHD
+======================================================= */
+function calcIHD() {
+  const C = parseInt(document.getElementById('ihd-c').value) || 0;
+  const H = parseInt(document.getElementById('ihd-h').value) || 0;
+  const N = parseInt(document.getElementById('ihd-n').value) || 0;
+  const X = parseInt(document.getElementById('ihd-x').value) || 0;
+  const out = document.getElementById('ihd-result');
+
+  if (C <= 0) {
+    out.className = 'result-box show';
+    out.innerHTML = '<p class="error">⚠ Jumlah atom C harus > 0.</p>';
+    return;
+  }
+
+  const numerator = 2 * C + 2 + N - H - X;
+  const ihd = numerator / 2;
+
+  let interpretasi = '';
+  if (ihd === 0) interpretasi = 'Senyawa jenuh (tidak ada ikatan π atau cincin).';
+  else if (ihd === 1) interpretasi = 'Terdapat 1 ikatan rangkap dua ATAU 1 cincin.';
+  else if (ihd === 2) interpretasi = 'Terdapat 2 ikatan rangkap dua, ATAU 1 ikatan rangkap tiga, ATAU 1 ikatan rangkap + 1 cincin, ATAU 2 cincin.';
+  else interpretasi = `Terdapat total ${ihd} "derajat ketidakjenuhan" (kombinasi ikatan π dan/atau cincin).`;
+
+  out.className = 'result-box show';
+  out.innerHTML = `
+    <h4>Diketahui</h4>
+    <p>C = ${C} &nbsp;|&nbsp; H = ${H} &nbsp;|&nbsp; N = ${N} &nbsp;|&nbsp; X (halogen) = ${X}</p>
+    <h4>Rumus</h4>
+    <p class="mono">IHD = (2C + 2 + N − H − X) / 2</p>
+    <h4>Proses Substitusi</h4>
+    <p class="mono">IHD = (2(${C}) + 2 + ${N} − ${H} − ${X}) / 2</p>
+    <p class="mono">IHD = (${2*C} + 2 + ${N} − ${H} − ${X}) / 2</p>
+    <p class="mono">IHD = ${numerator} / 2</p>
+    <h4>Hasil Akhir</h4>
+    <p>IHD = <strong>${ihd}</strong></p>
+    <p style="font-size:.85rem;color:var(--muted);margin-top:8px;">${interpretasi}</p>
+  `;
+}
+
+/* =======================================================
+   QUIZ DATA
+======================================================= */
+const questions = [
+  /* --- ASAM BASA (0-4) --- */
+  {
+    topic: 'Asam Basa',
+    q: 'pH larutan HCl 0,01 M adalah ...',
+    options: ['1', '2', '3', '12'],
+    answer: 1,
+    exp: 'HCl adalah asam kuat yang terionisasi sempurna. [H⁺] = 0,01 M = 10⁻² M. pH = −log(10⁻²) = 2.'
+  },
+  {
+    topic: 'Asam Basa',
+    q: 'Menurut teori Bronsted–Lowry, asam didefinisikan sebagai ...',
+    options: ['Donor proton (H⁺)', 'Akseptor proton (H⁺)', 'Donor elektron', 'Akseptor pasangan elektron'],
+    answer: 0,
+    exp: 'Bronsted–Lowry: asam = donor proton (H⁺), basa = akseptor proton.'
+  },
+  {
+    topic: 'Asam Basa',
+    q: 'pH larutan NaOH 0,001 M adalah ...',
+    options: ['3', '7', '11', '14'],
+    answer: 2,
+    exp: 'NaOH adalah basa kuat. [OH⁻] = 10⁻³ M → pOH = 3 → pH = 14 − 3 = 11.'
+  },
+  {
+    topic: 'Asam Basa',
+    q: 'Asam lemah CH₃COOH 0,1 M (Ka = 1,8 × 10⁻⁵) memiliki pH sekitar ...',
+    options: ['2,87', '2,00', '1,00', '5,00'],
+    answer: 0,
+    exp: '[H⁺] = √(Ka × M) = √(1,8×10⁻⁵ × 0,1) = √(1,8×10⁻⁶) ≈ 1,34×10⁻³ M. pH = −log(1,34×10⁻³) ≈ 2,87.'
+  },
+  {
+    topic: 'Asam Basa',
+    q: 'Pada suhu 25 °C, Kw = 1 × 10⁻¹⁴ sehingga hubungan pH dan pOH adalah ...',
+    options: ['pH + pOH = 7', 'pH + pOH = 14', 'pH × pOH = 14', 'pH − pOH = 14'],
+    answer: 1,
+    exp: 'Kw = [H⁺][OH⁻] = 10⁻¹⁴. Dengan −log di kedua sisi: pH + pOH = 14 (pada 25 °C).'
+  },
+
+  /* --- BUFFER & TITRASI (5-9) --- */
+  {
+    topic: 'Buffer & Titrasi',
+    q: 'Larutan penyangga (buffer) dapat dibuat dari campuran ...',
+    options: ['HCl dan NaOH', 'CH₃COOH dan CH₃COONa', 'HCl dan NaCl', 'NaOH dan NaCl'],
+    answer: 1,
+    exp: 'Buffer asam dibuat dari asam lemah + basa konjugasinya, contoh CH₃COOH / CH₃COO⁻ (dari CH₃COONa).'
+  },
+  {
+    topic: 'Buffer & Titrasi',
+    q: 'Suatu buffer memiliki pKa = 4,74 dengan [CH₃COO⁻] = [CH₃COOH]. pH buffer tersebut adalah ...',
+    options: ['4,74', '7,00', '9,26', '1,00'],
+    answer: 0,
+    exp: 'pH = pKa + log([A⁻]/[HA]) = 4,74 + log(1) = 4,74 + 0 = 4,74.'
+  },
+  {
+    topic: 'Buffer & Titrasi',
+    q: 'Pada titrasi asam kuat (HCl) dengan basa kuat (NaOH), pH di titik ekuivalen adalah ...',
+    options: ['Tepat 7', 'Kurang dari 7', 'Lebih dari 7', 'Bergantung suhu'],
+    answer: 0,
+    exp: 'Garam yang terbentuk (NaCl) berasal dari asam kuat dan basa kuat sehingga tidak terhidrolisis. pH = 7 pada 25 °C.'
+  },
+  {
+    topic: 'Buffer & Titrasi',
+    q: 'Fungsi utama larutan buffer adalah ...',
+    options: ['Menetralkan semua asam', 'Mempertahankan pH saat ditambah sedikit asam/basa', 'Menaikkan pH', 'Menurunkan pH'],
+    answer: 1,
+    exp: 'Buffer mempertahankan pH relatif konstan ketika ditambahkan sedikit asam atau basa, atau saat diencerkan.'
+  },
+  {
+    topic: 'Buffer & Titrasi',
+    q: '10 mL HCl 0,1 M dititrasi dengan NaOH 0,1 M. Volume NaOH yang dibutuhkan untuk mencapai titik ekuivalen adalah ...',
+    options: ['5 mL', '10 mL', '20 mL', '1 mL'],
+    answer: 1,
+    exp: 'M₁V₁ = M₂V₂ → 0,1 × 10 = 0,1 × V₂ → V₂ = 10 mL.'
+  },
+
+  /* --- KIMIA ORGANIK (10-14) --- */
+  {
+    topic: 'Kimia Organik',
+    q: 'Rumus umum alkana adalah ...',
+    options: ['CnH₂ₙ₊₂', 'CnH₂ₙ', 'CnH₂ₙ₋₂', 'CnHₙ'],
+    answer: 0,
+    exp: 'Alkana adalah hidrokarbon jenuh dengan rumus umum CnH₂ₙ₊₂.'
+  },
+  {
+    topic: 'Kimia Organik',
+    q: 'Senyawa hidrokarbon yang memiliki ikatan rangkap dua C=C disebut ...',
+    options: ['Alkana', 'Alkena', 'Alkuna', 'Aromatik'],
+    answer: 1,
+    exp: 'Alkena memiliki satu atau lebih ikatan rangkap dua C=C dengan rumus umum CnH₂ₙ.'
+  },
+  {
+    topic: 'Kimia Organik',
+    q: 'Nama IUPAC untuk CH₃–CH(CH₃)–CH₂–CH₃ adalah ...',
+    options: ['n-butana', '2-metilbutana', '3-metilbutana', 'isobutana'],
+    answer: 1,
+    exp: 'Rantai terpanjang = 4 karbon (butana), cabang metil di posisi 2 (dari ujung terdekat). Nama: 2-metilbutana.'
+  },
+  {
+    topic: 'Kimia Organik',
+    q: 'Atom karbon memiliki ... elektron valensi sehingga dapat membentuk 4 ikatan kovalen.',
+    options: ['2', '4', '6', '8'],
+    answer: 1,
+    exp: 'Konfigurasi karbon 1s² 2s² 2p², memiliki 4 elektron valensi yang dapat membentuk 4 ikatan kovalen (oktet).'
+  },
+  {
+    topic: 'Kimia Organik',
+    q: 'Jumlah isomer struktur dari C₄H₁₀ adalah ...',
+    options: ['1', '2', '3', '4'],
+    answer: 1,
+    exp: 'C₄H₁₀ memiliki 2 isomer struktur: n-butana (rantai lurus) dan isobutana / 2-metilpropana (bercabang).'
+  }
+];
+
+/* =======================================================
+   QUIZ STATE & RENDER
+======================================================= */
+let quizState = { answers: {}, score: 0 };
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-list');
+  container.innerHTML = questions.map((q, i) => `
+    <div class="quiz-question" id="q-${i}">
+      <span class="quiz-topic-tag">${q.topic}</span>
+      <div class="quiz-q-text">${i + 1}. ${q.q}</div>
+      <div class="quiz-options">
+        ${q.options.map((opt, j) => `
+          <div class="quiz-option" id="opt-${i}-${j}" onclick="answerQuiz(${i}, ${j})">
+            ${String.fromCharCode(65 + j)}. ${opt}
+          </div>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="fb-${i}"></div>
+    </div>
+  `).join('');
+}
+
+function answerQuiz(qIdx, optIdx) {
+  if (quizState.answers[qIdx] !== undefined) return;
+  const q = questions[qIdx];
+  const correct = optIdx === q.answer;
+  quizState.answers[qIdx] = optIdx;
+  if (correct) quizState.score++;
+
+  // Tandai semua opsi
+  q.options.forEach((_, j) => {
+    const el = document.getElementById(`opt-${qIdx}-${j}`);
+    el.classList.add('disabled');
+    if (j === q.answer) el.classList.add('correct');
+    else if (j === optIdx && !correct) el.classList.add('wrong');
+  });
+
+  // Tampilkan feedback
+  const fb = document.getElementById(`fb-${qIdx}`);
+  fb.className = 'quiz-feedback show ' + (correct ? 'correct' : 'wrong');
+  fb.innerHTML = `<strong>${correct ? '✓ Benar!' : '✗ Salah.'}</strong> Jawaban yang benar: <strong>${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}</strong>.<br><br>${q.exp}`;
+}
+
+function showScore() {
+  const total = questions.length;
+  const answered = Object.keys(quizState.answers).length;
+  const pct = (quizState.score / total) * 100;
+
+  let evalText = '';
+  let emoji = '';
+  if (pct >= 80) { evalText = 'Sangat baik! Pemahaman Anda sudah kuat. Pertahankan dan ulangi topik yang masih salah.'; emoji = '🏆'; }
+  else if (pct >= 60) { evalText = 'Cukup baik. Ulangi Study Materials pada topik yang salah untuk memperkuat pemahaman.'; emoji = '👍'; }
+  else { evalText = 'Perlu belajar lagi. Baca ulang Study Materials lalu kerjakan latihan sekali lagi.'; emoji = '📖'; }
+
+  const box = document.getElementById('score-box');
+  box.innerHTML = `
+    <div style="font-size:2rem;margin-bottom:6px;">${emoji}</div>
+    <div class="big">${quizState.score} / ${total}</div>
+    <div class="label">Skor Akhir &nbsp;·&nbsp; ${pct.toFixed(0)}% &nbsp;·&nbsp; Dijawab: ${answered}/${total}</div>
+    <div class="eval">${evalText}</div>
+  `;
+  box.classList.add('show');
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetQuiz() {
+  quizState = { answers: {}, score: 0 };
+  document.getElementById('score-box').classList.remove('show');
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* =======================================================
+   INISIALISASI
+======================================================= */
+document.addEventListener('DOMContentLoaded', () => {
+  renderQuiz();
+  updatePHFields();
+});
+</script>
+
+</body>
+</html>
